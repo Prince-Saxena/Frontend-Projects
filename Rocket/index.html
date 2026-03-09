@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Rocket</title>
+		<link rel="stylesheet" href="style.css" />
+		<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+	</head>
+	<body>
+		<div
+			class="main border-b-8 border-b-[#22304b] h-screen flex flex-col w-screen bg-white relative overflow-hidden"
+		>
+			<!-- subtle mesh texture (barely visible but adds tactility) -->
+			<div class="mesh-overlay absolute inset-0 pointer-events-none z-0"></div>
+
+			<!-- NAV (unchanged, perfectly balanced) -->
+			<nav class="w-full flex items-start justify-between px-10 py-6 relative z-30">
+				<h3 class="btn text-[#22304b] text-2xl font-semibold tracking-tight">ROCKET</h3>
+				<div class="flex gap-16 text-sm tracking-wide text-[#22304b]">
+					<div class="flex flex-col leading-none">
+						<span class="text-xs opacity-60">WEBSITE REDESIGN</span>
+						<span class="text-lg font-medium">2026</span>
+					</div>
+					<div class="flex flex-col items-end leading-none">
+						<span class="text-xs opacity-60">DESIGN & ANIMATION</span>
+						<span class="text-lg font-medium">DEVELOPMENT</span>
+					</div>
+				</div>
+			</nav>
+
+			<!-- HERO CONTENT — now with layered floating images and a bold central message -->
+			<div id="hero" class="flex-1 flex relative items-center justify-center z-10">
+				<!-- all your images – now individually positioned for dynamic composition,
+         each with its own floating animation and varying sizes/positions.
+         opacity classes removed; we set explicit opacity and transform via style.
+         They are no longer a static stack but a deliberate scattered arrangement. -->
+
+				<!-- buds (small, top left) -->
+				<img
+					src="./public/buds.png"
+					class="absolute w-40 md:w-56 object-contain float-animate delay-1"
+					style="
+						top: 15%;
+						left: 12%;
+						opacity: 0.9;
+						filter: drop-shadow(0 20px 20px rgba(0, 0, 0, 0.08));
+					"
+				/>
+
+				<!-- headphone (large, central but tilted) -->
+				<img
+					src="./public/headphone.png"
+					class="absolute w-72 md:w-96 object-contain float-animate delay-3"
+					style="
+						top: 45%;
+						left: 55%;
+						transform: translate(-50%, -50%) rotate(-8deg);
+						opacity: 0.95;
+						filter: drop-shadow(0 30px 30px rgba(0, 0, 0, 0.12));
+						z-index: 20;
+					"
+				/>
+
+				<!-- ispeaker (right, smaller, peeking) -->
+				<img
+					src="./public/ispeaker.png"
+					class="absolute w-44 md:w-56 object-contain float-animate delay-2"
+					style="
+						bottom: 18%;
+						right: 8%;
+						opacity: 0.8;
+						transform: rotate(12deg);
+						filter: drop-shadow(0 15px 15px rgba(0, 0, 0, 0.06));
+					"
+				/>
+
+				<!-- onlybuds (floating near center left) -->
+				<img
+					src="./public/onlybuds.png"
+					class="absolute w-36 md:w-48 object-contain float-animate delay-5"
+					style="
+						top: 30%;
+						left: 28%;
+						opacity: 0.75;
+						transform: rotate(5deg);
+						filter: drop-shadow(0 25px 20px rgba(0, 0, 0, 0.1));
+					"
+				/>
+
+				<!-- cable (curved, bottom middle) -->
+				<img
+					src="./public/cable.png"
+					class="absolute w-32 md:w-40 object-contain float-animate delay-7"
+					style="
+						bottom: 22%;
+						left: 40%;
+						opacity: 0.7;
+						transform: rotate(-15deg);
+						filter: drop-shadow(0 15px 10px rgba(0, 0, 0, 0.05));
+					"
+				/>
+
+				<!-- buds11 (glossy, top right) -->
+				<img
+					src="./public/buds11.png"
+					class="absolute w-48 md:w-60 object-contain float-animate delay-4"
+					style="
+						top: 12%;
+						right: 18%;
+						opacity: 0.85;
+						transform: rotate(3deg);
+						filter: drop-shadow(0 20px 20px rgba(0, 0, 0, 0.09));
+					"
+				/>
+
+				<!-- adapter (small, near bottom left) -->
+				<img
+					src="./public/adapter.png"
+					class="absolute w-28 md:w-36 object-contain float-animate delay-6"
+					style="
+						bottom: 28%;
+						left: 18%;
+						opacity: 0.7;
+						transform: rotate(20deg);
+						filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.04));
+					"
+				/>
+
+				<!-- speaker (big, background layer, subtle) -->
+				<img
+					src="./public/speaker.png"
+					class="absolute w-80 md:w-96 object-contain float-animate delay-8"
+					style="
+						top: 55%;
+						left: 30%;
+						transform: translate(-50%, -50%) rotate(5deg);
+						opacity: 0.3;
+						filter: blur(2px) drop-shadow(0 20px 20px rgba(0, 0, 0, 0.1));
+						z-index: 5;
+					"
+				/>
+
+				<!-- additional atmospheric particle: echo of rotated speaker? no, we use a soft radial gradient for depth already -->
+
+				<!-- CENTERPIECE: bold minimal typography (like your "8" but textual) to fill emptiness -->
+				<div
+					class="absolute inset-0 flex items-center justify-center pointer-events-none z-40 mix-blend-overlay"
+				>
+					<h1
+						class="text-[17vw] md:text-[14vw] Depot  text-[#22304b] opacity-15 tracking-[-0.03em] select-none leading-none"
+					>
+						ROCKET
+					</h1>
+				</div>
+
+				<!-- secondary floating tagline (modern, refined) exactly where the eye rests -->
+				<div
+					class="absolute bottom-1/4 left-1/2 -translate-x-1/2 z-50 text-center w-full px-4 animate-tagline"
+				>
+					<span
+						class="inline-block bg-white/70 backdrop-blur-sm text-[#22304b] text-sm md:text-base uppercase tracking-[0.3em] px-6 py-3 rounded-full border border-[#22304b]/20 shadow-sm"
+					>
+						✦ audio architecture ✦
+					</span>
+					<p class="text-[#22304b]/50 text-xs mt-4 tracking-widest">
+						redesign 2026 · winter collection
+					</p>
+				</div>
+
+				<!-- subtle accent lines (like the rocket "line" but in hero) -->
+				<div
+					class="absolute top-1/3 right-12 w-32 h-px bg-[#22304b]/20 rotate-45 hidden md:block"
+				></div>
+				<div
+					class="absolute bottom-1/3 left-12 w-32 h-px bg-[#22304b]/20 -rotate-45 hidden md:block"
+				></div>
+			</div>
+
+			<!-- minimal progress hint (your commented timeline inspired) — but we make a tiny visual anchor -->
+			<div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2 z-50">
+				<span class="w-12 h-1 bg-[#22304b]/30 rounded-full"></span>
+				<span class="w-4 h-1 bg-[#22304b] rounded-full"></span>
+				<span class="w-2 h-1 bg-[#22304b]/30 rounded-full"></span>
+			</div>
+		</div>
+		<div id="rocket" class="w-full bg-white border-x-4 border-black p-4">
+			<div class="flex items-center gap-8 pl-6 tracking-tight">
+				<h2 id="number" class=" ">2 . 0</h2>
+				<h4 id="oth" class="w-24 uppercase">КОРПОРАТИВНный + ВИТРИНА</h4>
+			</div>
+			<h1
+				id=""
+				class="rocket-text text-[#22304b] inline-block text-6xl leading-none tracking-tight"
+			>
+				R
+			</h1>
+			<h1
+				id=""
+				class="rocket-text text-[#22304b] inline-block text-6xl leading-none tracking-tight"
+			>
+				o
+			</h1>
+			<h1
+				id=""
+				class="rocket-text text-[#22304b] inline-block text-6xl leading-none tracking-tight"
+			>
+				c
+			</h1>
+			<h1
+				id=""
+				class="rocket-text text-[#22304b] inline-block text-6xl leading-none tracking-tight"
+			>
+				K
+			</h1>
+			<h1
+				id=""
+				class="rocket-text text-[#22304b] inline-block text-6xl leading-none tracking-tight"
+			>
+				E
+			</h1>
+			<h1
+				id=""
+				class="rocket-text text-[#22304b] inline-block text-6xl leading-none tracking-tight"
+			>
+				T
+			</h1>
+			<div class="line flex pl-6">
+				<p class="w-[35%] bg-[#22304b] h-1.5"></p>
+			</div>
+		</div>
+		<div id="page2" class="flex bg-white p-4 w-full border-r-4 border-r-black gap-4 h-screen">
+			<section class="w-1/2 h-full bg-[#eeeeee]">
+				<img src="./public/sec1.png" class="w-full h-full object-cover" />
+			</section>
+
+			<section class="w-1/2 h-full relative bg-[#eeeeee]">
+				<!-- Top video -->
+				<video
+					autoplay
+					loop
+					muted
+					id="anime"
+					src="./public/anime1.mp4"
+					class="w-full h-full object-cover absolute top-0 left-0 z-20"
+				></video>
+
+				<!-- Bottom video -->
+				<video
+					autoplay
+					loop
+					muted
+					id="anime2"
+					src="./public/anime1.mp4"
+					class="w-full h-full object-cover absolute top-0 left-0 z-10"
+				></video>
+			</section>
+		</div>
+		<div
+			id="page3"
+			class="flex w-full h-screen bg-white border-t-2 border-t-black p-4 pt-0 gap-4"
+		>
+			<section
+				class="w-1/2 h-full bg-[#141c30] grid grid-cols-[5%_30%_15%_15%_35%] grid-rows-[35%_15%_15%_30%_5%]"
+			>
+				<div class="border border-[#383d48]"></div>
+				<div class="border border-[#383d48]"></div>
+				<div class="border border-[#383d48] bg-[#0d121e]"></div>
+				<div class="border border-[#383d48] bg-[#0d121e]"></div>
+				<div class="border border-[#383d48] bg-[#0f2d1a]"></div>
+
+				<div class="border border-[#383d48]"></div>
+				<div class="border border-[#383d48]"></div>
+				<div
+					class="border border-[#383d48] bg-[#0d121e] text-base flex text-white p-4 uppercase"
+				>
+					X
+				</div>
+				<div class="border border-[#383d48] bg-[#0d121e]"></div>
+				<div
+					class="border border-[#383d48] bg-[#0d121e] text-base flex text-white p-4 uppercase"
+				>
+					2X
+				</div>
+
+				<div class="border border-[#383d48]"></div>
+				<div class="border border-[#383d48]"></div>
+				<div
+					class="border border-[#383d48] bg-[linear-gradient(45deg,#141c30_50%,#0d121e_50%)]"
+				></div>
+				<div class="border border-[#383d48] bg-[#0d121e]"></div>
+				<div class="border border-[#383d48] bg-[#0d121e]"></div>
+				<div class="border border-[#383d48]"></div>
+				<div
+					class="border border-[#383d48] text-base text-white flex items-end leading-none"
+				>
+					<h1>ΦOPMA</h1>
+				</div>
+				<div class="border border-[#383d48]"></div>
+				<div class="border border-[#383d48]"></div>
+				<div class="border border-[#383d48]"></div>
+				<div class="border border-[#383d48]"></div>
+				<div class="border border-[#383d48]"></div>
+				<div class="border border-[#383d48]"></div>
+				<div class="border border-[#383d48]"></div>
+				<div class="border border-[#383d48]"></div>
+			</section>
+
+			<section class="w-1/2 h-full relative flex items-center justify-center bg-[#eeeeee]">
+				<div class="square relative w-120 h-120 bg-[#eeeeee] grid grid-cols-6 grid-rows-6">
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+					<div class="border-2 border-[#dedede] w-20 h-20"></div>
+				</div>
+				<div
+					class="absolute digit flex items-center justify-center h-120 w-80 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 leading-none"
+				>
+					<div class="text-[#22304b] h-120 text-[30rem] tracking-tighter">8</div>
+				</div>
+			</section>
+		</div>
+		<div id="page4" class="w-full flex relative h-screen gap-4 p-4 bg-[#222e4a]">
+			<section class="w-1/2 flex items-center grid-bg justify-center bg-white page4-sec1">
+				<img
+					id="card-img"
+					src="./public/iphone.png"
+					class="w-4/5 h-4/5 drop-shadow-2xl drop-shadow-grey object-contain"
+				/>
+			</section>
+			<section class="w-1/2 bg-[#222e4a] flex flex-col gap-4 page4-sec2">
+				<section class="page4-sec2-sec1 h-1/2 bg-white p-4">
+					<div class="brandinfo mb-6">
+						<div class="group w-full relative">
+							<div class="link w-full flex justify-between">
+								<h1 class="text-[#22304b] text-5xl">ROCKET</h1>
+								<p
+									class="opacity-0 group-hover:opacity-80 self-end text-sm text-violet-500 transition"
+								>
+									You are here
+								</p>
+							</div>
+
+							<div
+								class="link-border absolute bottom-0 right-0 h-1 w-full bg-[#536079]"
+							></div>
+						</div>
+						<div class="group w-full relative">
+							<div class="link flex justify-between">
+								<h2 class="text-[#22304b]">BRAND INFORMATION</h2>
+								<p
+									class="opacity-0 group-hover:opacity-80 self-end text-sm transition"
+								>
+									You are here
+								</p>
+							</div>
+
+							<div
+								class="link-border absolute bottom-0 right-0 h-1 w-full bg-[#536079]"
+							></div>
+						</div>
+						<div class="group w-full relative">
+							<div class="link flex justify-between">
+								<h2 class="text-[#22304b]">CATALOG</h2>
+								<p
+									class="opacity-0 group-hover:opacity-80 self-end text-sm transition"
+								>
+									You are here
+								</p>
+							</div>
+
+							<div
+								class="link-border absolute bottom-0 right-0 h-1 w-full bg-[#536079]"
+							></div>
+						</div>
+						<div class="group w-full relative">
+							<div class="link flex justify-between">
+								<h2 class="text-[#22304b]">2025 COLLECTIONS</h2>
+								<p
+									class="opacity-0 group-hover:opacity-80 self-end text-sm transition"
+								>
+									You are here
+								</p>
+							</div>
+
+							<div
+								class="link-border absolute bottom-0 right-0 h-1 w-full bg-[#536079]"
+							></div>
+						</div>
+						<div class="group w-full relative">
+							<div class="link flex justify-between">
+								<h2 class="text-[#22304b]">FOR PARTNERS</h2>
+								<p
+									class="opacity-0 group-hover:opacity-80 self-end text-sm transition"
+								>
+									You are here
+								</p>
+							</div>
+
+							<div
+								class="link-border absolute bottom-0 right-0 h-1 w-full bg-[#536079]"
+							></div>
+						</div>
+						<div class="group w-full relative">
+							<div class="link flex justify-between">
+								<h2 class="text-[#22304b]">WHERE TO BUY ROCKET</h2>
+								<p
+									class="opacity-0 group-hover:opacity-80 self-end text-sm transition"
+								>
+									You are here
+								</p>
+							</div>
+
+							<div
+								class="link-border absolute bottom-0 right-0 h-1 w-full bg-[#536079]"
+							></div>
+						</div>
+						<div class="group w-full relative">
+							<div class="link flex justify-between">
+								<h2 class="text-[#22304b]">CONTACTS</h2>
+								<p
+									class="opacity-0 group-hover:opacity-80 self-end text-sm transition"
+								>
+									You are here
+								</p>
+							</div>
+
+							<div
+								class="link-border absolute bottom-0 right-0 h-1 w-full bg-[#536079]"
+							></div>
+						</div>
+						<div class="group w-full relative">
+							<div class="link flex justify-between">
+								<h2 class="text-[#22304b]">SUPPORT</h2>
+								<p
+									class="opacity-0 group-hover:opacity-80 self-end text-sm transition"
+								>
+									You are here
+								</p>
+							</div>
+
+							<div
+								class="link-border absolute bottom-0 right-0 h-1 w-full bg-[#536079]"
+							></div>
+						</div>
+
+						<div class="group w-full relative">
+							<div class="link flex justify-between">
+								<h2 class="text-[#22304b]">NEWS & UPDATES</h2>
+								<p
+									class="opacity-0 group-hover:opacity-80 self-end text-sm transition"
+								>
+									You are here
+								</p>
+							</div>
+
+							<div
+								class="link-border absolute bottom-0 right-0 h-1 w-full bg-[#536079]"
+							></div>
+						</div>
+
+						<div class="group w-full relative">
+							<div class="link flex justify-between">
+								<h2 class="text-[#22304b]">ABOUT ROCKET</h2>
+								<p
+									class="opacity-0 group-hover:opacity-80 self-end text-sm transition"
+								>
+									You are here
+								</p>
+							</div>
+
+							<div
+								class="link-border absolute bottom-0 right-0 h-1 w-full bg-[#536079]"
+							></div>
+						</div>
+					</div>
+				</section>
+
+				<section class="page4-sec2-sec2 flex gap-4 h-1/2">
+					<section class="page4-sec2-sec2-sec1 p-4 bg-white w-1/2">
+						<div class="category text-[#22304b] text-xl w-full">CATEGORY</div>
+						<div class="prods">
+							<div class="group w-full relative">
+								<div
+									class="link w-full flex justify-between"
+									data-img="./public/case.png"
+								>
+									<h2 class="text-[#22304b]">PHONE CASES</h2>
+									<p
+										class="opacity-0 group-hover:opacity-80 self-end text-sm transition"
+									>
+										You are here
+									</p>
+								</div>
+
+								<div
+									class="link-border absolute bottom-0 right-0 h-1 w-full bg-[#536079]"
+								></div>
+							</div>
+							<div class="group w-full relative">
+								<div
+									class="link w-full flex justify-between"
+									data-img="./public/temper.png"
+								>
+									<h2 class="text-[#22304b]">GLASSES</h2>
+									<p
+										class="opacity-0 group-hover:opacity-80 self-end text-sm transition"
+									>
+										You are here
+									</p>
+								</div>
+
+								<div
+									class="link-border absolute bottom-0 right-0 h-1 w-full bg-[#536079]"
+								></div>
+							</div>
+							<div class="group w-full relative">
+								<div
+									class="link w-full flex justify-between"
+									data-img="./public/headphone.png"
+								>
+									<h2 class="text-[#22304b]" data-img="./public/headphone.png">
+										HEADPHONES
+									</h2>
+									<p
+										class="opacity-0 group-hover:opacity-80 self-end text-sm transition"
+									>
+										You are here
+									</p>
+								</div>
+
+								<div
+									class="link-border absolute bottom-0 right-0 h-1 w-full bg-[#536079]"
+								></div>
+							</div>
+							<div class="group w-full relative">
+								<div
+									class="link w-full flex justify-between"
+									data-img="./public/battery.png"
+								>
+									<h2 class="text-[#22304b]">BATTERY</h2>
+									<p
+										class="opacity-0 group-hover:opacity-80 self-end text-sm transition"
+									>
+										You are here
+									</p>
+								</div>
+
+								<div
+									class="link-border absolute bottom-0 right-0 h-1 w-full bg-[#536079]"
+								></div>
+							</div>
+							<div class="group w-full relative">
+								<div
+									class="link w-full flex justify-between"
+									data-img="./public/iadapter.png"
+								>
+									<h2 class="text-[#22304b]">CHARGERS</h2>
+									<p
+										class="opacity-0 group-hover:opacity-80 self-end text-sm transition"
+									>
+										You are here
+									</p>
+								</div>
+
+								<div
+									class="link-border absolute bottom-0 right-0 h-1 w-full bg-[#536079]"
+								></div>
+							</div>
+							<div class="group w-full relative">
+								<div
+									class="link w-full flex justify-between"
+									data-img="./public/cable.png"
+								>
+									<h2 class="text-[#22304b]">CABLES</h2>
+									<p
+										class="opacity-0 group-hover:opacity-80 self-end text-sm transition"
+									>
+										You are here
+									</p>
+								</div>
+
+								<div
+									class="link-border absolute bottom-0 right-0 h-1 w-full bg-[#536079]"
+								></div>
+							</div>
+							<div class="group w-full relative">
+								<div
+									class="link w-full flex justify-between"
+									data-img="./public/speaker.png"
+								>
+									<h2 class="text-[#22304b]">SPEAKERS</h2>
+									<p
+										class="opacity-0 group-hover:opacity-80 self-end text-sm transition"
+									>
+										You are here
+									</p>
+								</div>
+
+								<div
+									class="link-border absolute bottom-0 right-0 h-1 w-full bg-[#536079]"
+								></div>
+							</div>
+							<div class="group w-full relative">
+								<div
+									class="link w-full flex justify-between"
+									data-img="./public/connector.png"
+								>
+									<h2 class="text-[#22304b]">CONNECTORS</h2>
+									<p
+										class="opacity-0 group-hover:opacity-80 self-end text-sm transition"
+									>
+										You are here
+									</p>
+								</div>
+
+								<div
+									class="link-border absolute bottom-0 right-0 h-1 w-full bg-[#536079]"
+								></div>
+							</div>
+							<div class="group w-full relative">
+								<div
+									class="flex link w-full justify-between"
+									data-img="./public/earphone.png"
+								>
+									<h2 class="text-[#22304b]">Ear Phones</h2>
+									<p
+										class="opacity-0 group-hover:opacity-80 self-end text-sm transition"
+									>
+										You are here
+									</p>
+								</div>
+
+								<div
+									class="link-border absolute bottom-0 right-0 h-1 w-full bg-[#536079]"
+								></div>
+							</div>
+						</div>
+					</section>
+
+					<section
+						class="page4-sec2-sec2-sec2 relative grid grid-cols-6 grid-rows-6 bg-white w-1/2 h-full"
+					>
+						<img
+							src="./public/buds11.png"
+							class="w-11/12 h-11/12 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 object-contain"
+							alt=""
+						/>
+						<div
+							class="border border-[#313740] bg-[#0d121e] text-white text-2xl text-center p-2"
+						>
+							X
+						</div>
+						<div class="border border-[#313740] bg-[#0d121e]"></div>
+						<div class="border border-[#313740] bg-[#0d121e]"></div>
+						<div class="border border-[#313740] bg-[#0d121e]"></div>
+						<div class="border border-[#313740] bg-[#0d121e]"></div>
+						<div class="border border-[#313740] bg-[#0d121e]"></div>
+						<div class="border border-[#313740] bg-[#0d121e]"></div>
+						<div class="border border-[#313740] bg-[#0f2d1a]"></div>
+						<div class="border border-[#313740] bg-[#0f2d1a]"></div>
+						<div class="border border-[#313740] bg-[#0f2d1a]"></div>
+						<div class="border border-[#313740] bg-[#0f2d1a]"></div>
+						<div class="border border-[#313740] bg-[#0d121e]"></div>
+						<div class="border border-[#313740] bg-[#0d121e]"></div>
+						<div class="border border-[#313740] bg-[#0f2d1a]"></div>
+						<div class="border border-[#313740] bg-[#0f2d1a]"></div>
+						<div class="border border-[#313740] bg-[#0f2d1a]"></div>
+						<div class="border border-[#313740] bg-[#0f2d1a]"></div>
+						<div class="border border-[#313740] bg-[#0d121e]"></div>
+						<div class="border border-[#313740] bg-[#0d121e]"></div>
+						<div class="border border-[#313740] bg-[#0f2d1a]"></div>
+						<div class="border border-[#313740] bg-[#0f2d1a]"></div>
+						<div class="border border-[#313740] bg-[#0f2d1a]"></div>
+						<div class="border border-[#313740] bg-[#0f2d1a]"></div>
+						<div class="border border-[#313740] bg-[#0d121e]"></div>
+						<div class="border border-[#313740] bg-[#0d121e]"></div>
+						<div class="border border-[#313740] bg-[#0f2d1a]"></div>
+						<div class="border border-[#313740] bg-[#0f2d1a]"></div>
+						<div class="border border-[#313740] bg-[#0f2d1a]"></div>
+						<div class="border border-[#313740] bg-[#0f2d1a]"></div>
+						<div class="border border-[#313740] bg-[#0d121e]"></div>
+						<div class="border border-[#313740] bg-[#0d121e]"></div>
+						<div class="border border-[#313740] bg-[#0d121e]"></div>
+						<div class="border border-[#313740] bg-[#0d121e]"></div>
+						<div class="border border-[#313740] bg-[#0d121e]"></div>
+						<div
+							class="border border-[#313740] bg-[#0d121e] text-white text-2xl text-center p-2"
+						>
+							4X
+						</div>
+						<div class="border border-[#313740] bg-[#0d121e]"></div>
+					</section>
+				</section>
+				<!-- <section class="page4-sec2-sec3 flex w-full h-full gap-4 ">
+					<section class="page4-sec2-sec3-sec1 bg-white w-1/2 text-center text-5xl">7896485848</section>
+					<section class="page4-sec2-sec3-sec2 bg-white w-1/4">Email</section>
+					<section class="page4-sec2-sec3-sec2 bg-white w-1/4">Email</section>
+				</section> -->
+			</section>
+		</div>
+		<div id="page5" class="bg-white w-full h-screen p-4">
+			<section class="bg-[#10172a] w-full h-full flex flex-col">
+				<div class="flex-2 flex h-[15vh] flex-col justify-center px-10 pt-6">
+					<h1 class="text-white text-4xl uppercase">New Arrivals</h1>
+					<h1 class="text-white text-4xl uppercase">Winter 2025–2026</h1>
+				</div>
+
+				<div class="flex-5 w-full h-[60vh] flex justify-center">
+					<img
+						src="./public/iphone.png"
+						class="page5-img object-cover transition-all duration-300 ease-in-out transform opacity-100 scale-100"
+						alt="iPhone New Arrival"
+					/>
+				</div>
+
+				<div class="flex-3 h-[30vh]">
+					<div class="w-full p-10 h-full flex justify-between gap-4">
+						<div
+							class="w-1/4 h-4/5 page5-link flex items-center pl-16 cursor-pointer relative overflow-hidden"
+						>
+							<button class="btn text-3xl tracking-tight uppercase font-medium">
+								Bestseller
+							</button>
+						</div>
+						<div
+							class="w-1/4 h-4/5 page5-link flex items-center pl-16 cursor-pointer relative overflow-hidden"
+						>
+							<button class="btn text-3xl tracking-tight uppercase font-medium">
+								Headphones
+							</button>
+						</div>
+						<div
+							class="w-1/4 h-4/5 page5-link flex items-center pl-16 cursor-pointer relative overflow-hidden"
+						>
+							<button class="btn text-3xl tracking-tight uppercase font-medium">
+								Cases
+							</button>
+						</div>
+						<div
+							class="w-1/4 h-4/5 page5-link flex items-center pl-16 cursor-pointer relative overflow-hidden"
+						>
+							<button class="btn text-3xl tracking-tight uppercase font-medium">
+								CHARGING DEVICES
+							</button>
+						</div>
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<div id="page6" class="relative w-full h-screen bg-white p-4 pt-0 overflow-hidden">
+			<!-- inner container with deep navy/black border to match your aesthetic -->
+			<div
+				class="relative w-full h-full bg-[#0c1320] border-8 border-[#22304b] shadow-2xl flex flex-col md:flex-row"
+			>
+				<!-- LEFT SIDE · immersive product matrix (homage to your grid obsession) -->
+				<div
+					class="relative w-full md:w-3/5 h-3/5 md:h-full bg-[#10172a] overflow-hidden border-r-4 border-[#22304b]"
+				>
+					<!-- animated grid background (like page3/page4 but denser) -->
+					<div class="absolute inset-0 grid grid-cols-12 grid-rows-12 opacity-30">
+						<!-- generate 144 subtle cells — just for texture -->
+						<div class="border border-[#2a3448]"></div>
+						<div class="border border-[#2a3448]"></div>
+						<div class="border border-[#2a3448]"></div>
+						<div class="border border-[#2a3448]"></div>
+						<div class="border border-[#2a3448]"></div>
+						<div class="border border-[#2a3448]"></div>
+						<div class="border border-[#2a3448]"></div>
+						<div class="border border-[#2a3448]"></div>
+						<div class="border border-[#2a3448]"></div>
+						<div class="border border-[#2a3448]"></div>
+						<div class="border border-[#2a3448]"></div>
+						<div class="border border-[#2a3448]"></div>
+						<!-- repeated in real implementation — but style only, using repeat -->
+					</div>
+					<!-- glowing orbs / products floating (your PNGs with overlays) -->
+					<img
+						src="./public/speaker.png"
+						class="absolute w-40 md:w-56 -top-6 -left-4 rotate-12 opacity-40 mix-blend-lighten animate-pulse"
+						style="animation-duration: 8s"
+					/>
+					<img
+						src="./public/headphone.png"
+						class="absolute w-48 md:w-64 bottom-4 right-4 opacity-25 rotate-12 mix-blend-overlay"
+					/>
+					<img
+						src="./public/buds11.png"
+						class="absolute w-36 md:w-48 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-40 scale-150 blur-[1px]"
+					/>
+					<img
+						src="./public/cable.png"
+						class="absolute w-32 bottom-1/4 left-10 opacity-30 -rotate-12"
+					/>
+
+					<!-- big typography layer (like your "8" but now "2026") -->
+					<div class="absolute inset-0 flex items-center justify-center">
+						<span
+							class="text-[15vw] md:text-[18vw] font-black text-[#22304b] tracking-tighter opacity-20 select-none"
+							>26</span
+						>
+					</div>
+
+					<!-- small stats like in page3 -->
+					<div class="absolute bottom-8 right-8 grid grid-cols-2 gap-1 text-right">
+						<div class="bg-[#0d121e] border border-[#3c4a6a] text-white text-xs p-3">
+							X<br />0.01
+						</div>
+						<div class="bg-[#0d121e] border border-[#3c4a6a] text-white text-xs p-3">
+							4X<br />immerse
+						</div>
+					</div>
+				</div>
+
+				<!-- RIGHT SIDE · sleek info panel with your signature link style & hover reveal -->
+				<div
+					class="relative w-full md:w-2/5 h-2/5 md:h-full bg-white flex flex-col justify-between p-8 md:p-12"
+				>
+					<!-- top logo + russian phrase (homage to your "КОРПОРАТИВНный") -->
+					<div class="flex items-start justify-between">
+						<h2 class="text-5xl Depot md:text-7xl text-[#22304b] tracking-tight">
+							ROCKET
+						</h2>
+					</div>
+
+					<!-- main message — powerful & minimal -->
+					<div class="mt-8 Gill space-y-2">
+						<p class="text-xs text-[#536079] tracking-[0.3em] uppercase">
+							design ideology
+						</p>
+						<h3
+							class="text-5xl md:text-7xl font-medium text-[#22304b] leading-[1.1] tracking-tight"
+						>
+							sound<br />elevated
+						</h3>
+						<div class="w-16 h-1 bg-[#22304b] my-6"></div>
+						<p class="text-sm text-[#22304b]/70 max-w-xs leading-relaxed">
+							The final chapter of the 2026 redesign. Every detail resonates — from
+							adaptive acoustics to monolithic form.
+						</p>
+					</div>
+
+					<!-- interactive "group" links exactly from page4 (the "you are here" effect) -->
+					<div class="space-y-4 Depot mt-10">
+						<div class="group w-full relative border-b border-[#22304b]/20 py-2">
+							<div class="flex justify-between items-center">
+								<span class="text-[#22304b] font-medium text-xl">experience</span>
+								<span
+									class="opacity-0 group-hover:opacity-70 text-xs text-[#22304b] transition"
+									>you are here</span
+								>
+							</div>
+						</div>
+						<div class="group w-full relative border-b border-[#22304b]/20 py-2">
+							<div class="flex justify-between items-center">
+								<span class="text-[#22304b] font-medium text-xl">technology</span>
+								<span
+									class="opacity-0 group-hover:opacity-70 text-xs text-[#22304b] transition"
+									>you are here</span
+								>
+							</div>
+						</div>
+						<div class="group w-full relative border-b border-[#22304b]/20 py-2">
+							<div class="flex justify-between items-center">
+								<span class="text-[#22304b] font-medium text-xl">materials</span>
+								<span
+									class="opacity-0 group-hover:opacity-70 text-xs text-[#22304b] transition"
+									>you are here</span
+								>
+							</div>
+						</div>
+					</div>
+
+					<!-- bottom line: small caption and 2026 like nav bar -->
+					<div
+						class="flex justify-between items-end mt-12 text-[#22304b] text-xs border-t border-[#22304b]/20 pt-6"
+					>
+						<span class="tracking-widest">© DESIGN & ANIMATION</span>
+						<span class="font-medium text-lg">2026</span>
+					</div>
+				</div>
+
+				<!-- diagonal accent line / razor (like your rocket border) -->
+				<div
+					class="absolute -bottom-2 -left-2 w-24 h-24 border-b-8 border-l-8 border-[#729bca] opacity-30 pointer-events-none"
+				></div>
+				<div
+					class="absolute top-2 right-2 w-32 h-32 border-t-8 border-r-8 border-[#729bca] opacity-20"
+				></div>
+			</div>
+		</div>
+
+		<script
+			src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"
+			integrity="sha512-P2IDYZfqSwjcSjX0BKeNhwRUH8zRPGlgcWl5n6gBLzdi4Y5/0O4zaXrtO4K9TZK6Hn1BenYpKowuCavNandERg=="
+			crossorigin="anonymous"
+			referrerpolicy="no-referrer"
+		></script>
+		<script
+			src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+			integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
+			crossorigin="anonymous"
+			referrerpolicy="no-referrer"
+		></script>
+		<script src="script.js"></script>
+	</body>
+</html>

@@ -1,0 +1,75 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: "Gilroy", sans-serif;
+	color: #fff;
+}
+
+html,
+body {
+	height: 100%;
+	width: 100%;
+}
+
+#main {
+	height: 100%;
+	width: 100%;
+	background-color: #000;
+}
+
+#nav {
+	display: flex;
+	justify-content: space-between;
+	padding: 1%;
+	text-transform: uppercase;
+}
+
+#nav h3 {
+	font-weight: 400;
+	font-size: 1.3vw;
+}
+
+#nav-part2 {
+	width: 30%;
+	display: flex;
+	justify-content: space-evenly;
+}
+
+h1 {
+	font-size: 8.6vw;
+	font-weight: 400;
+	text-transform: uppercase;
+	line-height: 7vw;
+	/* background: red; */
+	width: 80%;
+	margin-left: 10%;
+    position: relative;
+    z-index: 9;
+}
+
+#main h1:nth-child(2) {
+	margin-top: 120px;
+}
+
+#main h1:nth-child(3) {
+	text-align: center;
+}
+
+#main h1:nth-child(4) {
+	text-align: center;
+}
+
+img{
+    height: 400px;
+    position: absolute;
+    top: 12%;
+    left: 40%;
+}
+
+#img1{
+    rotate: 8deg;
+}
+#img2{
+    rotate: 15deg;
+}
